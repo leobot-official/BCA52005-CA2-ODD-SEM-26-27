@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registered Patients — Patient Tracker</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div id="navbarRoot"></div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Registered Patients</h1>
+        <p class="pt-page-subtitle">Searchable table of all registered Patients.</p>
+      </div>
+    </div>
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+      <!-- TODO: Build your HTML form/table elements here -->
+      <p style="color:#64748b;">Implement Registered Patients using getData() and saveData() from shared/storage.js.</p>
+<form id="registerPatientForm">
+<div>
+<label for="patientNumber">Patient Number</label>
+<input type="text" id="patientNumber"name="patientNumber" readonly/>
+</div>
+<div>
+<label for="name">Patient Name</label>
+<input type="text" id="name" name="name" maxlength="50" required/>
+</div>
+<div>
+<label>Patient Type</label>
+<label for="typeOut">
+<input type="radio" id="typeOut" name="type" value="OUT" required/>OUT
+</label>
+<label for="typeIn">
+<input type="radio" id="typeIn" name="type" value="IN" required/> IN
+</label>
+</div>
+<div>
+<label for="age">Age</label>
+<input type="number" id="age" name="age" min="o" max="110" required/>
+</div>
+<div>
+<label for="contact">Contact</label>
+<input type="tel" id="contact" name ="contact" pattern="[0-9]{10}" maxlength="10" required/>
+</div>
+<div>
+<label for="address">Home Address</label>
+<textarea id="address" name="address" rows="2" maxlength="50" required></textarea>
+</div>
+<button type="submit">Register patient</button>
+</form>
+<br/>
+
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="session.js"></script>
+  <script src="navbar.js"></script>
+</body>
+</html>
