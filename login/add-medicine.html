@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Add Medicine </title>
+<style>
+*{box-sizing:boder-box;}
+ body{font-family:Arial;
+ background:#f4f6f9;
+ padding:30px;}
+ 
+.container{max-width:650px;
+margin:30px auto; padding:30px;
+background:white;border-radius:10px;
+box-shadow:02px 12px #ccc;}
+
+h2{text-align:center; color:#245b49;}
+.form-group{margin-bottom:18px;}
+lable{display:black; font-weight:bold;
+margin-bottom:7px;}
+input{width:100%;padding:12px;
+border:1px soild#ccc; border-radius:5px;}
+input[readonly]{background:#ccc;}
+
+.button{display:flex; gap:12px;
+margin-top:25px;}
+button{flex:1; padding:12px; border:0;
+border-radius:5px; cursor:pointer;}
+
+.submit-btn{background:#25845e;
+color:white;}
+#message{text-align:center; font-weight:bold;}.success{color:green;}
+.error{color:red;}
+</style>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+<div class="container">
+<h2>form: Add Medicine Stock</h2>
+<form id="medicineform">
+<div class="form-group">
+<lable>Medicine ID</lable>
+<input type="text id="medicineId" name="medicineId" readonly>
+</div> <div class."form-group">
+<lable>MedicineName</lable>
+<input type="text" id="name" required></div>
+<div class="form.group">
+<lable>company</lable>
+<input type="text" id="company",name="company" required> </div>
+
+<div class="form-group">
+<lable>Quantity</lable>
+<input type="number" id="quanitity" name="quanity"
+min="1" required></div>
+<div class="form-group">
+<lable>Price</lable>
+<input type="number" id="price"
+name="price" min="0.01" step="0.01" required></div>
+<div class="form-group">
+<lable>Expiry Date</lable>
+<input type="date" id="expiry date" name="expirydate" required>
+</div>
+<div class="buttons">
+<button type="submit" class="submit-btn">AddMedicine
+</btton>
+<buttton type="reset" class="reset-btn">Reset</button>
+</div></form>
+<p id=message"></p>
+</div>
+<scriptsrc="../shared/storage.js">
+</script>
+<script>
+const-form=document.getElementById("medicineForm"),
+id=document.getElementById("medicineId"),
+expiry=document.getElementById("expiry date"),
+msg=document.getElementById("message");
+
+function generateId(){ return"MED"+Date.now();
+}Function SetDate(){
+let d=new.Date();
+d.setDate(d.getDate()+1);
+expiry.min=d.toISostring().split("1")[0];
+}
+function showMessage(text,success){
+msg.textcontent=text;
+msg.className=success;"success";
+"error";
+}
+Id.value=generateId();
+setDate();
+form.addEventListener("submit",function(e){c.preventDefault();
+const medicine={ medicineid:id.value,
+name:document.getElementById("name").value.trim(),
+company:document.getElementById("company").Value.trim(),
+quantity:Number(document.getElementById("quantity").value,
+price:Number(document.getElementById("price").value,
+expiryDate:expiry.value};
+consttoady=newDate();
+today.set#ones(0,0,0,0);
+if(!medicine.name||!medicine.company)
+return showMessage("enter medicine name and company,false);
+if(medicine.quanitity<=0||!Number.isFinite(medicine.quantity))
+return showMessage("Quantitymust be greater than 0",false);
+if(medicine.prive<=0||!Number.isFinite(medicine.price))
+returnShowMessage("price must e greater than 0", false);
+if(!medicine.expiryDate||newDate(medicine.expiryDate+"T00:00:00")<=today)
+return showMessage("expiry date must be in the future",false);
+try{
+letmedcines=getData(:medicines")||[];
+if(medicines.some(m=>m.medicineid===medicine.medicineid))
+returnshowMessage("MedicineId already exists",false);
+medicines.push(medicine);
+saveData("medicines",medicines);
+showMessage("medicine added successfully!",true);
+form.reset();
+id.value=generatedid();
+}
+catch(erroe){
+showMessage("unable to save medicine",false);
+}
+});
+form.addEventListener("reset.function()
+{
+SetTimeout(()=>{
+id.value=generatedid();
+meg.textContent="";
+},0);
+});
+</script>
+</body>
+</html>
+
+      
+
