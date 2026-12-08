@@ -4,14 +4,10 @@
  */
 function validateFeedbackText(text) {
   if(text || text.trim().length==0){
-    return{
-     valid:false,message:"Feedback cannot be empty"
-};
+    return{ valid:false,message:"Feedback cannot be empty"};
 }
 if(text.length>100){
-return{
-valid :false,message:"Feedback must not exceed 100 characters"
-};
+return{ valid :false,message:"Feedback must not exceed 100 characters" };
 }
- return { valid: true, value: text };
+  return { valid: true, value: text };
 }
