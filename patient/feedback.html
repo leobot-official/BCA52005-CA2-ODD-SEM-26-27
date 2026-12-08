@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health & Side-Effect Feedback — Patient Tracker</title>
+  <link rel="stylesheet" href="patient.css" />
+</head>
+<body>
+  <div id="navbarRoot"></div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Health & Side-Effect Feedback</h1>
+        <p class="pt-page-subtitle">Select Prescription ID and enter health feedback.</p>
+      </div>
+    </div>
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+      <!-- TODO: Build your HTML form/table elements here -->
+      <p style="color:#64748b;">Implement Health & Side-Effect Feedback using getData() and saveData() from shared/storage.js.</p>
+<label for="prescriptionNumber">select
+prescription</label>
+<select id="prescriptionNumber"
+name="prescriptionNumber" requried>
+    <option value="">-- select
+prescription ID --</option>
+  <option value="PRES001">PRES001</option>
+   <option value="PRES002">PRES002</option>
+   <option value="PRES003">PRES003</option>
+
+   <option value="PRES004">PRES004></option>
+</select>
+
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="../login/alert.js"></script>
+  <script src="../login/session.js"></script>
+  <script src="../login/navbar.js"></script>
+  <script src="symptom-tags.js"></script>
+  <script src="validate-fb.js"></script>
+  <script src="edit-feedback.js"></script>
+  <script src="save-feedback.js"></script>
+</body>
+</html>
