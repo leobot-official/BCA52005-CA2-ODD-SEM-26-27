@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Side-Effect Feedback — Patient Tracker</title>
+  <link rel="stylesheet" href="doctor.css" />
+</head>
+<body>
+  <div id="navbarRoot"></div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Patient Side-Effect Feedback</h1>
+        <p class="pt-page-subtitle">Review recovery and side-effect notes submitted by patients.</p>
+      </div>
+    </div>
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+    <div class="pt-format-group">
+    <label>quick sysmptom tags</label>
+    <div id ="symptom chips">
+    <button type="button"
+    data-tag="recovered">recovered</button>
+    <div id="button"
+    data-tag="mild otowsiness">Mild Otowsiness</button>
+    <button type="button"
+    data-tag="nausea">nauseas</button></div>
+    </div>
+    <div class=pt-format-group">
+<label>
+<for="presception number">select presception</label>
+<select id="presception number" required>
+<option value="">select prescription</option></select>
+<div>
+<div class="pt-format-group">
+<label for="feedback">Health/side effect feedback </label>
+<textarea id="feedback" 
+maxlength="100" 
+required 
+placeholder="enter your feedback"></textarea>
+<p id= "charcount"> 0/100 characters</p>
+</div>
+
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="../login/session.js"></script>
+  <script src="../login/navbar.js"></script>
+</body>
+</html>
