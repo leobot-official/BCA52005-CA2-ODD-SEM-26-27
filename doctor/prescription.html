@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Prescription Builder — Patient Tracker</title>
+  <link rel="stylesheet" href="doctor.css" />
+</head>
+<body>
+  <div id="navbarRoot"></div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">E-Prescription Builder</h1>
+        <p class="pt-page-subtitle">Read-only Consultation/Patient header and medicine dosage rows.</p>
+      </div>
+    </div>
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+      <h2>Consultation Details</h2>
+    <label>Consultation ID</label>
+    <input id="consultationId" readonly>
+    <label>Prescription Number</label>
+    <input id="prescriptionNumber" readonly>
+    <label>patient ID</label>
+    <input id="patientNumber" readonly>
+    <label>Doctor ID</label>
+    <input id="doctorId" readonly>
+    <label>Date</label>
+    <input id="date" readonly>
+    <h2>Medicine Details</h2>
+    <label>Select Medicine</label>
+    <Select Id="medicineId" required>
+    <option value="">Select medicine</option>
+    </select>
+    <label>Quantity</label>
+    <input type="number" id="quantity"
+    min="1" required>
+    <label>Dosage Instructions</label>
+    <input type="text" id="instructions"
+    maxlength="100" required>
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="../login/alert.js"></script>
+  <script src="../login/session.js"></script>
+  <script src="../login/navbar.js"></script>
+  <script src="med-select.js"></script>
+  <script src="dosage-grid.js"></script>
+  <script src="char-count.js"></script>
+  <script src="save-rx.js"></script>
+</body>
+</html>
