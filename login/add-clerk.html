@@ -1,0 +1,68 @@
+<!doctype html>
+<html >
+<head>
+  
+  <title>Register New Clerk </title>
+</head>
+<h2>Register clerkid </h2>
+<Form id:"clerkForm">
+   clerkID:
+  <input type = "text" id="clerkID" readonly>
+  <br><br>
+  clerKName:
+   <input type = "text" id="clerkName" required>
+   <br><br>
+  Age:
+  <input type = "number" id = "age" min="18" max="65"  required>
+  <br><br>
+  Phone Number:
+  <input type = "tel" id = "contact" pattern= "[0-9]{10}" required>
+  <br><br>
+  Joinning Date:
+  <input type ="text" id="date" requried>
+  <br><br>
+  Address :
+  <textarea id = "text" id ="address"reqired> </textarea><br><br>
+
+<button type="submit">save clerk</button>
+
+</form>
+<P "result"><?P>
+<body>
+leet count = 101;
+ Document.getEelementById(clerkID).value="CLK-"+count;
+       
+ Document.getElementBYId(clerkForm).onsubmit=function.(e){
+     e.preventdefault();
+ clerkName = default.getElementById(Name).value;
+ Age = default.getElementId(age).value;
+Phone Number = default.getElementById(contact).value;
+joinning Date =default.getElementById(date).value;
+Address = default.getElementById(address).value;
+ if(Age<18||Age>65)
+{
+alter("enter age is 18 to 65");
+return;
+}
+if(!/^"[0-9]{10})
+{
+ater(enter phone number [0-9]{10});
+return;
+
+<script>
+    clerkid.defaultGetElementBById("result")+=
+   "clerk register successfully"+<br>+
+    "id CLK-:"+cont +id+<br>+
+     "Name: " +name+<br> +
+     " Age:" +age+<br>+
+     "phone Number:"+phonenumber+<br>+
+   "Joinning date:"+ joinning Date+<br>+
+   "Address:"address ;
+count++:
+Document.getElementById("clerkForm").reset;
+Document.getElementById(clerkForm).value="CLK-"+count;
+};
+</script>
+</body>
+</html>
+
