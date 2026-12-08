@@ -1,0 +1,85 @@
+<h2>patient previous consultations</h2>
+
+<div class="pt-form-group">
+     <label for="patientNumber">patient
+ID</label>
+    <input type="text" id="patientNumber"
+           placeholder="Enter patient ID">
+    <button type="button" id="searchBtn"
+
+onclick="searchHistory()">search</buttton>
+</div>
+
+<div id="historyResult"></div>
+
+<script>
+function searchHistory() {
+
+    const patientNumber =
+document.getElementByID("patientNumber").value.trim();
+
+    const patientNumber =
+
+document.getElementByID("historyResult");
+
+if (patientNumber === "") {
+   result.textContent = "Please enter Patient ID";
+   return;
+ }
+  
+ const consultations =
+getData("consultations") || [];
+
+ const records =
+consultations.filter(item =>
+      string(item.patientNumber).trim()=== patientNumber);
+
+    result.innerHTML = "";
+   
+    if (records.length === 0) {
+        result.textContent = "No previous consultations found";
+        return;
+  }
+
+   const tabel =
+document.createElement("table");
+    table.innerHTML =
+      <thead>
+         <tr>
+             <th>patient ID</th>
+             <th>Date</th>
+             <th>problem</th>
+             <th>Notes</th>
+             <th>prescription</th>
+
+       </th>
+    </head>;
+
+  const tbody =
+document.createElement("tbody");
+     
+     records.forEach(item => {
+         const rpw =
+document.createElement("tr");
+
+     [
+         item.patientNumber,
+         item.date,
+         item.problem,
+         item.notes,
+         item.prescriptionNumber,
+        ].forEach(value => {
+            const cell =
+document.createElement("td");
+           cell.textcontent = value || "";
+          row.appenchild(cell);
+     });
+   tbody.appendchild(row);
+  });
+  table.appendchild(tbody);
+  result.appendchild(table);
+}
+</script>
+
+
+
