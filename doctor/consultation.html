@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PATIENT CONSULTATION ENTRY</title>
+<style>
+body{
+       font-family:Arial,sans-serif;
+       background:#f0f4f8;
+       padding:30px;
+}.container{
+              max-width:550px;
+              margin:auto;
+              background:white;
+              padding:25px;
+              border-radius:10px;
+              box-shadow:0 2px 10px#aaa;
+}
+h2{
+     text align:center;
+     color:#087f70;
+}
+<label>
+       Display:block;
+       Margin-top:15px;
+       font-weight:bold;
+}
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:6px;
+box-sizing:border-box;
+border:1px solid#ccc;
+border-radius:5px;
+}
+input[read only]{
+background:#e9eeee;
+}
+button{
+width:100%;
+margin-top:20px;
+padding:12px;
+background:#087f70;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+button:hover{
+background:#055e53;
+}
+#result{
+margin-top:20px;
+color:green;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>PATIENT CONSULTATION ENTRY</H2>
+<form id="CONSULTATION FORM"
+<label>CONSULTATION ID</label>
+<input type="text"
+id="CONSULTATION ID"read only>
+<label>DATE&TIME OF VISIT</label>
+<input type="text"
+id="VISIT DATE"read only>
+<label>DOCTOR ID</label>
+<input type="text"
+id="DOCTOR ID"read only>
+<label>PATIENT NUMBER</label>
+<input type="text"
+id="PATIENT NUMBER"
+placeholfer="Example:PAT-101"
+required>
+<label>PATIENT NAME</label>
+<input type="text"id="PATIENT NAME"read only>
+<label>PATIENT AGE</label>
+<input type="text"id="PATIENT AGE"read only>
+<label>PROBLEM DESCRIPTION</label>
+<textarea id="problem"
+maxlenghth="100"
+placeholder="Enter symptoms or diagnosis"required>
+</textarea>
+<label>ADDITIONAL NOTES</label>
+<text area id="notes"maxlength="100"
+placeholder="optional clinical remarks">
+</textarea>
+<buttontype="submit">SAVE CONSULTATION</button>
+</form>
+<div id="RESULT"></div>
+</div>
+</body>
+</head>
+</html>
+</h
+
