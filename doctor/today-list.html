@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patients Consulted Today — Patient Tracker</title>
+  <link rel="stylesheet" href="doctor.css" />
+</head>
+<body>
+  <div id="navbarRoot"></div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Patients Consulted Today</h1>
+        <p class="pt-page-subtitle">Table listing patients consulted by the doctor today.</p>
+      </div>
+    </div>
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+      <!-- TODO: Build your HTML form/table elements here -->
+         <h2> Patients Consulted Today</h2>
+         <label for="visitDate">Date:</label>
+         <input type="date" id"visitDate">
+         <br>
+         <table>
+           <thead> Patients Consulted </thead>
+           <tr>
+           <th> Consultation ID </th>
+           <th> Patient Number </th>
+           <th> Date </th>
+           <th> Time </th>
+           <th> Problem Description </th>
+           </tr>
+         </thead>
+         <tbody id="patientTable"></body>
+         </table>
+
+       <script> 
+        const visits = getData("consultations") || [];
+        const dateInput= document.getElementById("visitDate");
+        
+        dateInput.value = new Date().toISOString().slice(0,10);
+
+        const table = getDocumentElementById("patientTable");
+
+        function showVisits(){
+           table.innerHTML = "";
+           const selectedDate = dateInput.value();
+           const filtered = visits.filter( visit => visit.date === selectedDate);
+           filtered.forEach(visit => { const row = document.createElement("tr");
+             row.innerHTML = `
+               <td>${visit.consultationId}</td>
+               <td>${visit.patientNumber}</td>
+               <td>${visit.date}</td>
+               <td>${visit.timeOfVisit}</td>
+               <td> <a href="#" >${visit.prescriptionNumber ||"Write Rx}</a> </td> `;
+           table.appendChild(row);
+         });
+        }
+
+      dateInput.addEventListener("change", showVisits);
+
+      showVisits();
+
+      </script>
+
+      <p style="color:#64748b;">Implement Patients Consulted Today using getData() and saveData() from shared/storage.js.</p>
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="../login/session.js"></script>
+  <script src="../login/navbar.js"></script>
+  <script src="search-consult.js"></script>
+</body>
+</html>
