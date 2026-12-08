@@ -1,0 +1,32 @@
+<div id="navbaraRoot"></div>
+<main class="pt-container">
+<h1>prescription details</h1>
+
+<div id="details"></div>
+
+<script src"=../shared/storage.js"></script>
+<script>
+const prarams = new 
+URLSearchparams(location.search);
+const rx = params.get("rx");
+
+const data = getdata("prascriptions") ||[];
+const p = data.find(x =>x.prascriptionNumber == rx);
+
+document.getElementById("details").innerHTML = p
+? '<h3>prascriptions Number: $
+{p.prascriptionNumber}</h3>
+   <p>notes: ${p.notes || "No notes"}</p>
+   <table border="1" cellpadding="8">
+   <tr><th>medicine</th><th>Quantity</th><th>instructions</th></tr>
+   ${p.items.map(i => '
+   <tr>
+   <td>${i.medicineId}</td>
+   <td>${i.quantity}</td>
+   <td>${i.instructions}</td>
+   </tr>').join("")}
+   </table>'
+: "<p>prescription not found</P>";
+</script>
+</main>
+   
