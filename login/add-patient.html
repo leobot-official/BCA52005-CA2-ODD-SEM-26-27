@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register New Patient — Patient Tracker</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div id="navbarRoot"></div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Register New Patient</h1>
+        <p class="pt-page-subtitle">Check in a patient as IN or OUT.</p>
+      </div>
+    </div>
+    <form id="patientForm">
+     <label id="patientNumber">Patient Number</label>
+     <input id="patientNumber"read only />
+     <br>
+     <label for="name">Enter Name</label>
+     <input type="text"id="name" maxlength="50" required/>
+     <br>
+     <label>Patient Type</label>
+     <label><input type="radio" name="type" id="typeOut" value="OUT" required/>Out(Outpatient)</label>
+    <label><input type="radio" name="type" id="typeIn" value="IN" required/>In(Inpatient)</label>
+    <br>
+    <label for="age">Enter age</label>
+    <input type="number" id="age" min="0" max="110" required/>
+    <br>
+    <label>Contact</label>
+   <input type="tel" id="contact" pattern="[0-9]{10}" required/>
+   <br>
+   <label for="Address"> Home Address</label>
+  <textarea id="address" rows="2" maxlength="50" required></textarea>
+<br>
+  <button type="submit">Register Patient</button>
+     
+
+   
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+      <!-- TODO: Build your HTML form/table elements here -->
+      <p style="color:#64748b;">Implement Register New Patient using getData() and saveData() from shared/storage.js.</p>
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="alert.js"></script>
+  <script src="session.js"></script>
+  <script src="navbar.js"></script>
+</body>
+</html>
