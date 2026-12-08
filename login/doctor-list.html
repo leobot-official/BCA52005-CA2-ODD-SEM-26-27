@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registered Doctors — Patient Tracker</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div id="navbarRoot"></div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Registered Doctors</h1>
+        <p class="pt-page-subtitle">Searchable table of all registered doctors.</p>
+      </div>
+    </div>
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+      <h2>Registered Doctors</h2>
+      <input type="Text" id="search"
+                   placeholder="Search doctors..."
+                   oninput="displayDoctors()">
+      <table border="1" celllpadding="8">
+          <thread>
+          <tr>
+            <th>Doctor ID</th>
+            <th> name</th>
+<th>Qualification</th>
+<th>age</th>
+<th>experience</th>
+<th> contact</th>
+<th> address</th>
+</tr>
+</thread>
+<tbody id="doctorTable"></tbody>
+</table>
+
+      <p style="color:#64748b;">Implement Registered Doctors using getData() and saveData() from shared/storage.js.</p>
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+<script>
+function displayDoctors(){
+consr doctors= getData("doctors")||[];
+const search=document.getElementById("search").value.toLowerCase();
+const table=docdument.getElementById("doctorTable");
+table.innerHTML="";
+doctors.forEach(d={
+ if(
+ d.doctorId.toLowerCase().includes(search)
+ d.doctorName.toLowerCase().includes(search)
+ d.qualification.toLowerCase()(.includes(search)
+){
+const row+table.insertRow();
+[
+  d.doctorId,
+  d.doctorName,
+  d.qualification,
+  d.age,
+  d.experience,
+  d.contact,
+   d.address
+].forEach(value=>{
+row.insertCell().textContent=value;
+});
+}
+});
+}
+
+</body>
+</html>
