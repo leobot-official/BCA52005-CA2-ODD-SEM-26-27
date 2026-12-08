@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printable Prescription Slip — Patient Tracker</title>
+  <link rel="stylesheet" href="doctor.css" />
+
+<style>
+   @media print {
+     #navbarRoot,
+     nav,
+     button,
+     .no-print {
+         display: none !important;
+     }
+     
+     body {
+         background: white !important;
+          color: black !important;
+          margin: 0;
+     }
+
+     .pt-container {
+         width: 100%;
+         max-width: 100%;
+         margin: 0;
+         padding: 0;
+     }
+
+     .pt-card {
+         box-shadow: none !important;
+         border: none !important;
+     }
+
+     input, select {
+         border: none !important;
+         background: white !important;
+         color: black !important;
+     }
+   }
+ </style>         
+</head>
+
+<body>
+  <div id="navbarRoot"></div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Printable Prescription Slip</h1>
+        <p class="pt-page-subtitle">Clean prescription slip with window.print() button.</p>
+      </div>
+    </div>
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+
+       <form id="prescriptionForm">
+
+        <label>Prescription Number</label>
+        <input type="text" id="prescriptionNumber" readonly>
+
+        <label>Consultation ID</label>
+        <input type="text"id="consultationId" readonly>
+
+        <label>Patient Number</label>
+        <input type="text"id="patientNumber" readonly>
+
+        <label>Doctor ID</label>
+        <input type="text" id="doctorId"readonly>
+      
+        <label>Select Medicine</label>
+        <select id="medicineId" required>
+          <option value="">Select Medicine</option>
+          </select>
+          <label>Quantity to Consume</label>
+          <input type="number" id="quantity" min="1" step="1" required>
+
+          <label>Dosage Instructions</label>
+          <input type="text"id="instructions" maxlength="100" required>
+
+         <div class="no-print">
+     
+             <button type="submit">Save Prescription</button>
+         <button type="button"onclick="window.print()">
+                               print
+                            </button>
+
+                        </div>
+
+                      </form>
+
+        
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="../login/session.js"></script>
+  <script src="../login/navbar.js"></script>
+
+<script>
+
+document.addEventListner("DOMContentLoaded",function (){
+
+const form =document.getElementById('prescriptionForm");
+
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("prescriptionNumber").value= params(prescriptionNumber") ||"";
+
+document.getElementById("consultationId").value=params.get("consultationId") || "";
+
+document.getElementById("patientNumber").value=params.get("patientNumber") || "";
+
+document.getElementById("doctorId").value = params.get("doctorId") ||"";
+  async function loadMedicines() {
+
+ const medicines = await getData("medicines") ||[];
+const select = document.getElementById("medicineId");
+medicines.forEach(function(medicine) {
+const expiryDate = new Date(medicine.expiryDate);
+if (expiryDate >=new Date() && Number(medicine.quantity)>0) {
+
+const option = document.createElement("option");
+option.value = medicine.medicineId;
+option.textContent = medicine.name;
+
+select.appendChild(option):
+}
+
+});
+}
+form.addEventListener("submit",async function (event) {
+event.preventDefault();
+const prescriptionNumber = document.getElementById("prescriptionNumber").value;
+
+const consultationId = document.getElementById("consultationId").value;
+const patientNumber = document.getElementById("patientNumber").value;
+const doctorId = document.getElementById("doctorId").value;
+const medicineId = document.getElementById("medicineId").value;
+const quantity = Number(document.getElementById("quantity").value);
+const instructions = document.getElementById("instructions").value.trim();
+
+if (!prescriptionNumber || ! consultationId ||
+     !patientNumber || !doctorId) { alert("Valid consultation is required");
+return;
+}
+if (!medicineId) {
+alert ("please select a medicine");
+return;
+}
+if (!Number.isInteger (quantity) || quantity <1){
+alert("quantity must be a positive integer");
+return;
+}
+if (!instructions || instructions.length > 100) {
+alert("Enter valid dosage instructions");
+return;
+}
+const prescriptions = await getData("prescriptions") || [];
+</script>
+</body>
+</html>
+</body>
+</html>
