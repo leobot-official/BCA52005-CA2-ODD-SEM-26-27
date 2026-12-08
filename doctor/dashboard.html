@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinical Workspace — Patient Tracker</title>
+  <link rel="stylesheet" href="doctor.css" />
+</head>
+<body>
+  <div id="navbarRoot"></div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Clinical Workspace</h1>
+        <p class="pt-page-subtitle">Doctor landing page with welcome banner and quick action cards.</p>
+      </div>
+    </div>
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+      <!-- TODO: Build your HTML form/table elements here -->
+      <p style="color:#64748b;">Implement Clinical Workspace using getData() and saveData() from shared/storage.js.</p>
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="../login/session.js"></script>
+  <script src="../login/navbar.js"></script>
+</body>
+</html>
+
+<form id="consultForm">
+<lablel>consultation ID<input id="consultationld" readonly></label><br>
+<lablel>Data<input id="data" readonly></label>
+<lablel>Time<input id="timeOfVisit" readonly></label><br>
+<label>Doctor ID<input id="doctorld"readonly></label><br>
+<label>Patient Number<input id="text"id="patient Number"required></lablel>
+<span id="patientinfo"></span><br>
+<lablel>problem<br><textarea id="problem"maxlength=100"required></textarea></label><br>
+<lablel>Node<br><textarea id="notes"maxlength="100"></textarea></lablel><br>
+<button type="submit">save</button>
+</form>
+<div id="result"></div>
+
+<script>
+const pad = n => String(n).padStart(2,"0");
+const load = k=> getData(k)||[];
+function init(){
+ const now = new Data ();
+document.getElementBuid("consultationid").value="CON-"+(101+load("consultaions").length):
+document.getElementByid("date").value=
+now.getFullyear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getHours())+":"+pad(new.getMinutes());
+const s=getData("session") ||getData("curentUser") ||{};
+doucument.getElementById("doctorid").value=s.doctorid || s.id || "DOC-101";
+}
+document.getElentByid("patientNumber").addEventListener("nlur",e=>{
+const p=load("patients").dind(x=>.patientod===e.target.value.trim());
+document.getElementByid("patientinfo").textContent= 
+p?p.name+","+p.age+"yrs":"patient not found";
+});
+document.getElementByid("consultForm").addEventListener("subumit",=>{
+e.preventDefault();
+const patientNumber=document.getElementByid("patientNumber").value.trim();
+const problem=document.getElementByid("patient Number and problem required");
+const consultatiions=load("consultations");
+coknstprescriptions=load("prescriptions");
+const prescriptionNumber="PRE-"+(101+prescriptions.length);
+const rec={
+consultationid:document.getElementByid("consultaionid").value,
+date:document.getElementByid("date").value,
+timeofvisit:document.getElementbyid("timeofvisit").value,
+doctorid:document.getElementByid("doctorid").value,
+patientNumber,problem,
+notes:document.getElementByid("notes").value.trim(),
+prescriptionNumber
+};
+ckonsultations.push(rec);
+saveDate("consultations",coknsultations);
+prescription.push({prescriptionNumber,consultationid:rec.consultationid,
+doctorid:rec.doctorid,date:rec.date});
+saveDate("prescriptions",prescriptions);
+document.getElementByid("result").innerHTML=
+'saved!<ahref="prescription.html?id='+prescriptionNumber+">'+prescriptionNumber+'</a>';
+e.target.reset();
+init();
+});
+init();
+</script>
