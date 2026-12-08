@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,intial-scale=1.0"/>
+<title>Register New Patient-Patient Tracker</title>
+<link rel="sytlesheet" href="login.css"/>
+</head>
+<body>
+<div id="navbarRoot"></div>
+<main class="pt-container">
+<div class="pt-page-header">
+<div>
+<h1 class="pt-page-title">Register New Patient</h1>
+<p class="pt-page-subtitle">Check in a patient as IN or OUT.</p>
+</div>
+</div>
+<form id="patientForm">
+<div><label for="patientNumber">PatientNumber</label><br/>
+<input id ="patientNumber" readonly/></div><br/>
+<div><label foe="name">Patient Name</label><br/>
+<input type="text" id="name"maxlength="50" required/></div><br/>
+<div><label>Patient Type</label><br/>
+<label><input type="radio" name="type"value="OUT" required/>OUT(Outpatient)</label>
+<label><input type="radio" name="type"value="IN" />IN(Inpatient)</label></div><br/>
+<div><label for="age">AGE</label><br/>
+<input type="number" id="age" min="0"max="110" required/></div><br/>
+<div><label for="contact">Contact</label><br/>
+<input type="tel" id="contact"pattern="[0-9]{10}" maxlength="10" placeholder="10"-digit mobile" required/></div><br/>
+<div><label for="address">Home Address</label><br/>
+<textarea id="address" rows="2"maxlength="50" required></textarea></div><br/>
+<button type="submit">Register Patient</button>
+<p id="msg"></p>
+</form>
+<h3>Register Patients</h3>
+<table border="1" cellpadding="6"cellpacing="0">
+<thead>
+<tr><th>Patient No</th><th>Name</th><th>Type</th><th>Age</th><th>Contact</th><th>Address</th></tr>
+</thead>
+<tbody id="patientBody"></tbody>
+</table>
+</main>
+<script src="../shared/storage.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let memoryStore=[];
+function savePatients(list){
+try{if(typeof saveData === "function")
+return saveData("patients",list);} catch(e){}
+memoryStore=list;
+try{localStorage.setItem("patients",JSON.stringify(list));} catch(e){}
+}
+const nextNumber=()=>
+"PAT-"+
+(Math.max(100,...loadPatients().map(p=>parseInt(String(p.patientNumber).replace("PAT-",""),10)||0))+1);
+function refresh(){
+$("patientNumber").value=nextNumber();
+$("patientBody").innerHTML="";
+loadPatients().forEach(p=>{
+const row=$("patientBody").insertRow();
+[p.patientNumber,p.name,p.type,p.age,p.contact,p.address]
+.forEach(v=>row.insertCell().textContent=v);
+});
+}
+const showMsg=(text,ok)=>{
+$("msg").textContent=text;
+$("msg").style.color=ok?"green":"red";
+};
+$("patientForm").addEventListener("submit",function(e){
+e.preventDefault();
+const name=$("name").value.trim();
+const type=document.querySelector('input[name="type"]:checked');
+const age=Number($("age".value);
+const contact=$("contact").value.trim();
+const address=$("address").value.trim();
+if(!name) return showMsg("Name is required(max 50 characters).",false);
+if(!type) return showMsg("Select patient type(OUT or IN).",false);
+if(!(age>=0&&age<=110)) return showMsg("Age must be between 0 and 110.",false);
+if(!/^[0-9]{10}$/.test(contact)) return showMsg("Contact must be a 10-digit number.",false);
+if(!address) return showMsg("Address is required(max 50 characters).",false);
+const patientNumber=$("patientNumber").value;
+savePatients([...loadPatients(),{patientNumber,name,type:type.value,age,contact,address}]);
+showMsg("Patient"+patientNumber+"registered successfully.",true);
+this.reset();
+refresh();
+});
+refresh();
+</script>
+</body>
+</html>
