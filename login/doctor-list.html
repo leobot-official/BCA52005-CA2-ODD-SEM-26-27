@@ -8,7 +8,6 @@
 </head>
 <body>
   <div id="navbarRoot"></div>
-
   <main class="pt-container">
     <div class="pt-page-header">
       <div>
@@ -16,27 +15,25 @@
         <p class="pt-page-subtitle">Searchable table of all registered doctors.</p>
       </div>
     </div>
-
     <div id="alertBox" class="pt-alert" style="display:none;"></div>
-
     <section class="pt-card">
       <h2>Registered Doctors</h2>
-      <input type="Text" id="search"
+      <input type="text" id="search"
                    placeholder="Search doctors..."
                    oninput="displayDoctors()">
       <table border="1" celllpadding="8">
           <thread>
           <tr>
             <th>Doctor ID</th>
-            <th> name</th>
-<th>Qualification</th>
-<th>age</th>
-<th>experience</th>
-<th> contact</th>
-<th> address</th>
-</tr>
+            <th>Name</th>
+            <th>Qualification</th>
+            <th>Age</th>
+            <th>Experience</th>
+            <th>Contact</th>
+            <th>Address</th>
+          </tr>
 </thread>
-<tbody id="doctorTable"></tbody>
+<tbody id="Doctor Table"></tbody>
 </table>
 
       <p style="color:#64748b;">Implement Registered Doctors using getData() and saveData() from shared/storage.js.</p>
@@ -46,31 +43,33 @@
   <script src="../shared/storage.js"></script>
 <script>
 function displayDoctors(){
-consr doctors= getData("doctors")||[];
+const doctors= getData("doctors") || [];
 const search=document.getElementById("search").value.toLowerCase();
 const table=docdument.getElementById("doctorTable");
 table.innerHTML="";
-doctors.forEach(d={
- if(
- d.doctorId.toLowerCase().includes(search)
- d.doctorName.toLowerCase().includes(search)
- d.qualification.toLowerCase()(.includes(search)
-){
-const row+table.insertRow();
-[
-  d.doctorId,
-  d.doctorName,
-  d.qualification,
-  d.age,
-  d.experience,
-  d.contact,
-   d.address
-].forEach(value=>{
-row.insertCell().textContent=value;
-});
-}
-});
-}
 
+doctors.forEach(d => {
+ if  (
+    String(d.doctorId).toLowerCase().includes(search)||
+    String(d.doctorName).toLowerCase().includes(search)||
+    String(d.qualification).toLowerCase()(.includes(search)
+    ) {
+      const row =table.insertRow();
+  [
+     d.doctorId,
+     d.doctorName,
+     d.qualification,
+     d.age,
+     d.experience,
+     d.contact,
+     d.address
+  ].forEach(value => {
+     row.insertCell().textContent=value;
+});
+}
+});
+}
+ displayDoctors();
+</script>
 </body>
 </html>
