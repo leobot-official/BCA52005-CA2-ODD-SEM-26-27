@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Front-Desk & Pharmacy Console — Patient Tracker</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div id="navbarRoot"></div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Front-Desk & Pharmacy Console</h1>
+        <p class="pt-page-subtitle">Clerk dashboard with quick links.</p>
+      </div>
+    </div>
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+      <h2>Summary</h2>
+<table border="1">
+<thead>
+<tr>
+<th>Total Patients</th>
+<th>Outpatients</th>
+<th>Inpatients</th>
+<th>Medicines in Stock</th>
+<th>Total Bills</th>
+</tr>
+<td id="cardPatients">0</td>
+<td id="cardOut">0</td>
+<td id="cardIn">0</td>
+<td id="cardMedicines">0</td>
+<td id="cardBills">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="pt-card">
+<h2>Quick Links</h2>
+<ul>
+<li><a href="addpatient.html">Patient Registration</a></li>
+<li><a href="stock-list.html">Medicine Stock</a></li>
+<li><a href="reg-bill.html">Medicine Billing</a></li>
+</ul>
+</section>
+</main>
+      <p style="color:#64748b;">Implement Front-Desk & Pharmacy Console using getData() and saveData() from shared/storage.js.</p>
+    </section>
+  
+
+  <script src="../shared/storage.js"></script>
+  <script src="session.js"></script>
+  <script src="navbar.js"></script>
+
+</body>
+</html>
