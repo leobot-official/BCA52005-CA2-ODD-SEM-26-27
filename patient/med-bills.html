@@ -7,22 +7,59 @@
   <link rel="stylesheet" href="patient.css" />
 </head>
 <body>
-  <div id="navbarRoot"></div>
-
-  <main class="pt-container">
-    <div class="pt-page-header">
-      <div>
-        <h1 class="pt-page-title">Pharmacy Medicine Bills</h1>
-        <p class="pt-page-subtitle">Pharmacy bills with masked card numbers.</p>
-      </div>
-    </div>
-
-    <div id="alertBox" class="pt-alert" style="display:none;"></div>
-
-    <section class="pt-card">
-      <!-- TODO: Build your HTML form/table elements here -->
-      <p style="color:#64748b;">Implement Pharmacy Medicine Bills using getData() and saveData() from shared/storage.js.</p>
-    </section>
+  <h2>patient billing form</h2>
+<form>
+<label>bill nuber:</lable>
+<input type="text" id="billNumber" readonly>
+<br><br>
+<label>Patient ID</lable>
+<input type="text" id="patientNumber" nrequired>
+<br><br>
+<label>Prescription ID:</lable>
+<select id="prescriptionNumber">
+<option value="">Select prescription</option>
+<option value="PRES-101>pres-101</option>
+<option value="pres0102>pres-102</option>
+<option value="pres-103>pres-103</option>
+</select>
+<be><br>
+<label>Payment mode:</lable>
+<select id="payment mode" requied onchange="showCard()">
+<option value="">select Payment mode</option>
+<option value="cash">Cash</option>
+<option value="card">Card</option>
+</select>
+<br><br>
+<div id="cardSection" style="display:none;">
+<label>CardNumber:</label>
+<input type="text" id="cardNumber" maxlenght="19">
+<br><br>
+</div>
+<label>bill Amount:</label>
+<input type="number" id="billAmount" min="0.01" required>
+<br><br>
+<label>Bill paid:</label>
+<input type="checkbox" id="billpaid">
+<br<br>
+<button type="submit">Generate Bill</button>
+</form>
+<script>
+let billcount=101;
+document.getElementById("billNumber).value=:BILL-"+billcount;
+fuction showCard(){
+let bmode=document.getElementByID("paymentMode").value;
+let section=docement.getElementByID("cardSection");
+let card=document.getElementById("cardNumber");
+if(mode==="card"){
+section.style.display="block";
+card.required=true;
+}else{
+section.style.display="none";
+card.required=false;
+card.value="";
+}
+}
+</script>
   </main>
 
   <script src="../shared/storage.js"></script>
