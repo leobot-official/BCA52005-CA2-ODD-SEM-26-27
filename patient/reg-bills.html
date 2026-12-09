@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration & Admission Bills — Patient Tracker</title>
+  <link rel="stylesheet" href="patient.css" />
+</head>
+<body>
+  <div id="navbarRoot"></div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Registration & Admission Bills</h1>
+        <p class="pt-page-subtitle">Table of hospital registration bills and Paid status.</p>
+      </div>
+    </div>
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+<form id="regBillForm">
+<input id="patientNumber" required placeholder="paitent Number">
+input id="prescriptionNumber" placeholder="Prescription Number">
+<select id="paymentMode"><option>Cash</option><option>Card</option></select>
+<input id="cardNumber" placeholder="Card Number">
+<input id="billAmount" type="number" required placeholder="Bill Amount">
+<input type="checkbox" id="billPaid"> paid
+<button type="submit">Save Bill</button>
+</form>
+<table boarder="1"><tbody id="regBillsBody"></tbody></table>
+     from shared/storage.js.</p>
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="../login/session.js"></script>
+  <script src="../login/navbar.js"></script>
+  <script src="bill-totals.js"></script>
+</body>
+</html>
+<script>
+const STORAGE_KEY ="bills";
+const form = document.getElementById("regBillForm");
+const tbody = document.getElementById("regBillsBody");
+const payemntMode = document.getElementById("paymentMode");
+CONST CardNumber = document.getElementById("cardNumber");
+const billAmount = document.getElementById("billAmount");
+const billPaid = document.getElementById("billPaid");
+function getLoggedInPatient() {
+const s = typeof getSession === "function" ? getSession() : null;
+return s?.patientNumber || s?.userId || document.getElementById("patientNumber")?.value.trim() || "";
+}
+function nextBillNo(list) {
+let max = 99;
+list.forEach((item) => {
+const m item?billNumber?match(/(\d+)$/);
+if (m && Number(m[1] > max)max = Number(m[1]);
+});
+return "BILL-" + (max + 1);
+}
+function render() {
+tbody.innerHTML = filtered.map(b => '<tr><td>${b.billNumber}</td<>${b.patientNumber}</td><td>${b.billAmount}</td><td>${b.billPaid ?'Paid' : 'Unpaid'}</td></tr>').join(' ');
+</tr>
+').join("");
+}
+}
+if (paymentMode && cardNumber) {
+paymentMode.addEventListener("change", () => {
+cardNumber.required = paymentMode.value ==="Card";
+});
+}
+if (billAmount && billPaid) {
+billAmount.addEventListener("input", () => {
+if (Number(billAmount.value) === 0) billpaid.checked = true;
+});
+}
+if (form) {
+form.addEventListener("submit", (e) => {
+e.preventDefault();
+const list = typeof getData === "function" ? (getData(STORAGE_KEY) || []) : [];
+const amt = Number(billAmount.value);
+list.push({
+billNumber: nextBillNo(list),
+billType: "REG",
+patientNumber: document.getElementById("patientNumber").value.trim(),
+prescriptionNumber: document.getElementById("prescriptionNumber").value.trim(),
+paymentMode: paymentMode.value,
+cardNumber: paymentMode.value ==="Card" ? cardNumber.value.trim() : "",
+billAmount: amt,
+billPaid: amt === 0 ? true : billPaid.checked
+});
+if (typeof saveData === "function") savedData(STORAGE_KEY,list);
+form.reset();
+render();
+});
+}
+render();
+</script>
+</body>
+</html>
+
+
