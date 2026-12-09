@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration & OPD Billing — Patient Tracker</title>
+
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+<div class="box">
+
+  <div id="navbarRoot">
+</div>
+
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Registration & OPD Billing</h1>
+<from id="billform" novalidate>
+<div class="row">
+<lable for="billnumber"billnumber 
+
+        <p class="pt-page-subtitle">Calculate OPD/Inpatient fee and save bill.</p>
+      </div>
+    </div>
+
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+
+    <section class="pt-card">
+      <!-- TODO: Build your HTML form/table elements here -->
+<label>Bill Number</label>
+<input type="text" id="billNumber" readonly>
+<label>Patient Number</label>
+<input type="text" id="patientNumber" Required>
+<label>Prescription Number</label>
+<input type="text" id="prescriptionNumber">
+
+<label>Payment Mode</label>
+<select id="paymentMode">
+<option value="Cash">Cash</option>
+<option value="Card">card</option>
+</select>
+<label>Bill Amount</lable>
+<input type="number" id="billAmount" min="0.0" required>
+
+<label>Bill Paid</label>
+<input type="checkbox" id="billPaid">
+
+<button id="saveBtn" type="button">save</button>
+
+
+
+
+      <p style="color:#64748b;">Implement Registration & OPD Billing using getData() and saveData() from shared/storage.js.</p>
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="alert.js"></script>
+  <script src="session.js"></script>
+  <script src="navbar.js"></script>
+</body>
+</html>
