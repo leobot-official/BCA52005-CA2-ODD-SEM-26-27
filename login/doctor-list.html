@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registered Doctors — Patient Tracker</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div id="navbarRoot"></div>
+  <main class="pt-container">
+    <div class="pt-page-header">
+      <div>
+        <h1 class="pt-page-title">Registered Doctors</h1>
+        <p class="pt-page-subtitle">Searchable table of all registered doctors.</p>
+      </div>
+    </div>
+    <div id="alertBox" class="pt-alert" style="display:none;"></div>
+    <section class="pt-card">
+      <h2>Registered Doctors</h2>
+      <input type="text" id="search"
+                   placeholder="Search doctors..."
+                   oninput="displayDoctors()">
+      <table border="1" celllpadding="8">
+          <thread>
+          <tr>
+            <th>Doctor ID</th>
+            <th>Name</th>
+            <th>Qualification</th>
+            <th>Age</th>
+            <th>Experience</th>
+            <th>Contact</th>
+            <th>Address</th>
+          </tr>
+</thread>
+<tbody id="Doctor Table"></tbody>
+</table>
+
+      <p style="color:#64748b;">Implement Registered Doctors using getData() and saveData() from shared/storage.js.</p>
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+<script>
+function displayDoctors(){
+const doctors= getData("doctors") || [];
+const search=document.getElementById("search").value.toLowerCase();
+const table=docdument.getElementById("doctorTable");
+table.innerHTML="";
+
+doctors.forEach(d => {
+ if  (
+    String(d.doctorId).toLowerCase().includes(search)||
+    String(d.doctorName).toLowerCase().includes(search)||
+    String(d.qualification).toLowerCase()(.includes(search)
+    ) {
+      const row =table.insertRow();
+  [
+     d.doctorId,
+     d.doctorName,
+     d.qualification,
+     d.age,
+     d.experience,
+     d.contact,
+     d.address
+  ].forEach(value => {
+     row.insertCell().textContent=value;
+});
+}
+});
+}
+ displayDoctors();
+</script>
+</body>
+</html>
